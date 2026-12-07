@@ -58,7 +58,7 @@
     <span class="notification-text" id="notification-text"></span>
   </div>
 
-  <main id="main-content" role="main" tabindex="-1">
+  <main id="main-content" tabindex="-1">
     <!-- ── LOAD ERROR ──────────────────────────── -->
     <div id="load-error" hidden role="alert"></div>
 
@@ -69,7 +69,7 @@
       </h1>
       <div class="edition-badge" data-i18n="toEIC_edition">// TOEIC EDITION //</div>
       <div class="stats-line" aria-live="polite" aria-atomic="true">
-        <span data-i18n="mastered">MASTERED</span>&nbsp;<span id="mastered-count">0</span>&nbsp;/&nbsp;<span id="total-count">600</span> | <span id="menu-xp">0 XP</span>
+        <span data-i18n="mastered">MASTERED</span>&nbsp;<span id="mastered-count">0</span>&nbsp;/&nbsp;<span>600</span> | <span id="menu-xp">0 XP</span>
       </div>
       <div class="streak-line" aria-live="polite">
         <span data-i18n="streak">STREAK</span>:&nbsp;🔥&nbsp;<span id="menu-streak">0</span>
@@ -88,14 +88,14 @@
         <button class="auth-btn try-btn" id="try-btn" data-i18n="try">TRY</button>
       </div>
       <!-- Hunt Button (после логина) -->
-      <button class="start-btn hunt-btn hidden" id="hunt-btn" role="button" aria-keyshortcuts="Enter" data-i18n-aria="hunt_keys_hint" aria-label="Start a hunt (Enter)"><span data-i18n="hunt">HUNT</span></button>
-      <button class="settings-btn" id="settings-btn" role="button" data-i18n="settings">SETTINGS</button>
+      <button class="start-btn hunt-btn hidden" id="hunt-btn" aria-keyshortcuts="Enter" data-i18n-aria="hunt_keys_hint" aria-label="Start a hunt (Enter)"><span data-i18n="hunt">HUNT</span></button>
+      <button class="settings-btn" id="settings-btn" data-i18n="settings">SETTINGS</button>
       <div class="credits" data-i18n="credits">© 2026 KHUDAYBERDIEV ALMAZ</div>
     </div>
 
     <!-- ── SETTINGS SCREEN ─────────────────────── -->
     <div id="settings-screen" class="game-container hidden" role="region" aria-label="Settings">
-      <button class="back-btn" id="settings-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="settings-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" data-i18n="settings_title">// SETTINGS //</h2>
       <div id="settings-user" class="settings-user hidden" aria-live="polite"></div>
 
@@ -104,9 +104,9 @@
         <div class="settings-row">
           <span class="settings-label" data-i18n="language">LANGUAGE</span>
           <div class="theme-btns lang-btns" role="group" aria-label="Language selection">
-            <button class="theme-btn lang-btn" role="button" data-lang="en" title="English">EN</button>
-            <button class="theme-btn lang-btn" role="button" data-lang="ru" title="Русский">RU</button>
-            <button class="theme-btn lang-btn" role="button" data-lang="ko" title="한국어">KO</button>
+            <button class="theme-btn lang-btn" data-lang="en" title="English">EN</button>
+            <button class="theme-btn lang-btn" data-lang="ru" title="Русский">RU</button>
+            <button class="theme-btn lang-btn" data-lang="ko" title="한국어">KO</button>
           </div>
         </div>
         
@@ -114,22 +114,22 @@
         <div class="settings-row">
           <span class="settings-label" id="theme-label" data-i18n="theme">THEME</span>
           <div class="theme-btns" role="group" aria-labelledby="theme-label">
-            <button class="theme-btn active" role="button" data-theme="cyberpunk" title="Cyberpunk">
+            <button class="theme-btn active" data-theme="cyberpunk" title="Cyberpunk">
               <span class="theme-dot cyberpunk" aria-hidden="true"></span><span data-i18n="theme_cyberpunk">CYB</span>
             </button>
-            <button class="theme-btn" role="button" data-theme="midnight" title="Midnight">
+            <button class="theme-btn" data-theme="midnight" title="Midnight">
               <span class="theme-dot midnight" aria-hidden="true"></span><span data-i18n="theme_midnight">MID</span>
             </button>
-            <button class="theme-btn" role="button" data-theme="matrix" title="Matrix">
+            <button class="theme-btn" data-theme="matrix" title="Matrix">
               <span class="theme-dot matrix" aria-hidden="true"></span><span data-i18n="theme_matrix">MTX</span>
             </button>
-            <button class="theme-btn" role="button" data-theme="3310" title="3310">
+            <button class="theme-btn" data-theme="3310" title="3310">
               <span class="theme-dot t3310" aria-hidden="true"></span><span data-i18n="theme_3310">3310</span>
             </button>
-            <button class="theme-btn" role="button" data-theme="sunset" title="Sunset">
+            <button class="theme-btn" data-theme="sunset" title="Sunset">
               <span class="theme-dot sunset" aria-hidden="true"></span><span data-i18n="theme_sunset">SUN</span>
             </button>
-            <button class="theme-btn" role="button" data-theme="mono" title="Mono">
+            <button class="theme-btn" data-theme="mono" title="Mono">
               <span class="theme-dot mono" aria-hidden="true"></span><span data-i18n="theme_mono">MON</span>
             </button>
           </div>
@@ -138,7 +138,7 @@
         <!-- Sound toggle -->
         <div class="settings-row">
           <span class="settings-label" data-i18n="sound">SOUND</span>
-          <button id="settings-sound-btn" class="sound-toggle-btn" role="button" aria-pressed="false">
+          <button id="settings-sound-btn" class="sound-toggle-btn" aria-pressed="false">
             <span id="settings-sound-icon" aria-label="Sound on">🔊</span>
             <span id="settings-sound-label" data-i18n="on">ON</span>
           </button>
@@ -150,12 +150,12 @@
         <!-- Keyboard shortcut sheet (also opens with the "?" key anywhere) -->
         <div class="settings-row">
           <span class="settings-label" data-i18n="help">HELP</span>
-          <button id="keyboard-help-btn" class="theme-btn keys-btn" role="button" aria-keyshortcuts="?" data-i18n="keyboard_keys" data-i18n-title="keyboard_keys_hint" title="Keyboard shortcuts (?)">⌨ KEYS</button>
+          <button id="keyboard-help-btn" class="theme-btn keys-btn" aria-keyshortcuts="?" data-i18n="keyboard_keys" data-i18n-title="keyboard_keys_hint" title="Keyboard shortcuts (?)">⌨ KEYS</button>
         </div>
 
         <div class="settings-row hidden" id="install-row">
           <span class="settings-label" data-i18n="app_label">APP</span>
-          <button id="install-app-btn" class="theme-btn install-btn hidden" role="button" data-i18n="install_app">📲 INSTALL</button>
+          <button id="install-app-btn" class="theme-btn install-btn hidden" data-i18n="install_app">📲 INSTALL</button>
           <span id="install-ios-hint" class="install-hint hidden" data-i18n="install_ios_hint">SHARE → ADD TO HOME SCREEN</span>
         </div>
 
@@ -173,7 +173,7 @@
         
         <!-- Reset progress -->
         <div class="settings-reset">
-          <button class="reset-btn" id="reset-progress-btn" role="button" data-i18n="reset_progress">RESET PROGRESS</button>
+          <button class="reset-btn" id="reset-progress-btn" data-i18n="reset_progress">RESET PROGRESS</button>
         </div>
         
         <!-- Logout button -->
@@ -183,22 +183,22 @@
 
         <!-- Delete account button (visible for email accounts only) -->
         <div class="settings-reset hidden" id="delete-account-section">
-          <button class="reset-btn delete-account-btn" id="delete-account-btn" role="button" data-i18n="delete_account">DELETE ACCOUNT</button>
+          <button class="reset-btn delete-account-btn" id="delete-account-btn" data-i18n="delete_account">DELETE ACCOUNT</button>
         </div>
       </div>
     </div>
 
     <!-- ── MODE SCREEN (after HUNT) ───────────── -->
     <div id="mode-screen" class="game-container hidden" role="region" aria-label="Mode selection">
-      <button class="back-btn" id="mode-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="mode-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" data-i18n="select_mode">// SELECT MODE //</h2>
       <div class="mode-grid" role="group" aria-label="Game modes">
-        <button class="mode-btn mode-quiz" id="mode-word-quiz-btn" role="button">
+        <button class="mode-btn mode-quiz" id="mode-word-quiz-btn">
           <span class="mode-icon" aria-hidden="true">📚</span>
           <span class="mode-label" data-i18n="word_quiz">WORD QUIZ</span>
           <span class="mode-sub" data-i18n="word_quiz_sub">LEARN 600 WORDS</span>
         </button>
-        <button class="mode-btn mode-test" id="mode-toeic-btn" role="button">
+        <button class="mode-btn mode-test" id="mode-toeic-btn">
           <span class="mode-icon" aria-hidden="true">🎯</span>
           <span class="mode-label" data-i18n="toeic_tests">TOEIC TESTS</span>
           <span class="mode-sub" data-i18n="toeic_tests_sub">9 PARTS · 900 QUESTIONS</span>
@@ -208,7 +208,7 @@
 
     <!-- ── CATEGORY SCREEN ────────────────────── -->
     <div id="category-screen" class="game-container hidden" role="region" aria-label="Category selection">
-      <button class="back-btn" id="category-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="category-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" data-i18n="select_category">// SELECT CATEGORY //</h2>
       <input type="search" id="category-search" class="category-search" autocapitalize="off" autocorrect="off" enterkeyhint="search" data-i18n-placeholder="search_category" placeholder="SEARCH...">
       <div id="category-list" class="category-grid" role="list"></div>
@@ -222,7 +222,7 @@
 
     <!-- ── TOEIC SCREEN (test selection) ──────── -->
     <div id="toeic-screen" class="game-container hidden" role="region" aria-label="TOEIC test selection">
-      <button class="back-btn" id="toeic-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="toeic-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" data-i18n="select_test">// SELECT TEST //</h2>
       <div id="toeic-list" class="category-grid" role="list"></div>
     </div>
@@ -233,7 +233,7 @@
         <div class="stat"><span data-i18n="test_label">TEST:</span>&nbsp;<span id="toeic-category">—</span></div>
         <div class="header-actions">
           <div class="stat header-xp"><span data-i18n="xp_label">XP:</span>&nbsp;<span id="toeic-xp" aria-live="polite">0</span></div>
-          <button class="icon-btn exit-icon-btn" id="exit-toeic-btn" role="button" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit" aria-label="Exit to test list">✕</button>
+          <button class="icon-btn exit-icon-btn" id="exit-toeic-btn" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit" aria-label="Exit to test list">✕</button>
         </div>
       </header>
       <div class="round-progress" aria-live="polite">
@@ -246,22 +246,22 @@
         </div>
         <div class="options-grid" id="toeic-options" role="group" aria-label="Answer options"></div>
         <div class="toeic-nav-actions">
-          <button class="next-btn" id="toeic-prev-btn" role="button" aria-keyshortcuts="ArrowLeft" data-i18n="prev">PREV</button>
-          <button class="next-btn" id="toeic-next-btn" role="button" aria-keyshortcuts="ArrowRight" data-i18n="next">NEXT</button>
+          <button class="next-btn" id="toeic-prev-btn" aria-keyshortcuts="ArrowLeft" data-i18n="prev">PREV</button>
+          <button class="next-btn" id="toeic-next-btn" aria-keyshortcuts="ArrowRight" data-i18n="next">NEXT</button>
         </div>
       </div>
     </div>
 
     <!-- ── FULL TOEIC SCREEN (test selection) ── -->
     <div id="fulltoeic-screen" class="game-container hidden" role="region" aria-label="Full TOEIC test selection">
-      <button class="back-btn" id="full-toeic-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="full-toeic-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" data-i18n="full_toeic_tests">// FULL TOEIC TESTS //</h2>
       <div id="full-toeic-list" class="category-grid" role="list"></div>
     </div>
 
     <!-- ── FULL TOEIC PART SCREEN (part selection) ── -->
     <div id="fullpart-screen" class="game-container hidden" role="region" aria-label="Full TOEIC test parts">
-      <button class="back-btn" id="full-part-back-btn" role="button" data-i18n="back">BACK</button>
+      <button class="back-btn" id="full-part-back-btn" data-i18n="back">BACK</button>
       <h2 class="screen-title" id="full-part-title">// SELECT PART //</h2>
       <div id="full-part-list" class="category-grid" role="list"></div>
     </div>
@@ -272,7 +272,7 @@
         <div class="stat"><span data-i18n="test_label">TEST:</span>&nbsp;<span id="full-test-name">—</span></div>
         <div class="header-actions">
           <div class="stat header-xp"><span data-i18n="xp_label">XP:</span>&nbsp;<span id="full-xp" aria-live="polite">0</span></div>
-          <button class="icon-btn exit-icon-btn" id="exit-full-toeic-btn" role="button" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit" aria-label="Exit to part list">✕</button>
+          <button class="icon-btn exit-icon-btn" id="exit-full-toeic-btn" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit" aria-label="Exit to part list">✕</button>
         </div>
       </header>
       <div class="round-progress" aria-live="polite">
@@ -285,7 +285,7 @@
         <div id="full-description-box" class="full-description-box hidden">
           <div class="desc-header">
             <span class="desc-label" data-i18n="passage">PASSAGE</span>
-            <button class="next-btn small-btn" id="full-desc-toggle" role="button" hidden>KO</button>
+            <button class="next-btn small-btn" id="full-desc-toggle" hidden>KO</button>
           </div>
           <div id="full-description" class="full-description"></div>
         </div>
@@ -311,8 +311,8 @@
           </div>
         </div>
         <div class="toeic-nav-actions">
-          <button class="next-btn" id="full-prev-btn" role="button" aria-keyshortcuts="ArrowLeft" data-i18n="prev">PREV</button>
-          <button class="next-btn" id="full-next-btn" role="button" aria-keyshortcuts="ArrowRight" data-i18n="next">NEXT</button>
+          <button class="next-btn" id="full-prev-btn" aria-keyshortcuts="ArrowLeft" data-i18n="prev">PREV</button>
+          <button class="next-btn" id="full-next-btn" aria-keyshortcuts="ArrowRight" data-i18n="next">NEXT</button>
         </div>
       </div>
     </div>
@@ -338,7 +338,7 @@
         <div class="stat"><span data-i18n="category_label">CAT:</span>&nbsp;<span id="category">ALL</span></div>
         <div class="header-actions">
           <div class="stat header-xp"><span data-i18n="xp_label">XP:</span>&nbsp;<span id="game-xp" aria-live="polite">0</span></div>
-          <button class="icon-btn exit-icon-btn" id="exit-game-btn" role="button" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit to menu" aria-label="Exit to menu">✕</button>
+          <button class="icon-btn exit-icon-btn" id="exit-game-btn" aria-keyshortcuts="Escape" data-i18n-title="exit" title="Exit to menu" aria-label="Exit to menu">✕</button>
         </div>
       </header>
       <div class="round-progress" aria-live="polite">
@@ -359,7 +359,7 @@
       <div id="explanation-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="explanation-title" aria-describedby="explanation-list">
         <h2 class="modal-title" id="explanation-title" data-i18n="word_review">// WORD REVIEW //</h2>
         <div id="explanation-list"></div>
-        <button class="next-btn" id="next-question-btn" role="button" aria-label="Next question"><span data-i18n="next">NEXT</span></button>
+        <button class="next-btn" id="next-question-btn" aria-label="Next question"><span data-i18n="next">NEXT</span></button>
       </div>
     </div>
 
@@ -418,7 +418,7 @@
       <div class="auth-container">
         <h2 class="modal-title" id="auth-title" data-i18n="login_title">// LOGIN //</h2>
         
-        <form id="auth-form" class="auth-form" onsubmit="return false;">
+        <form id="auth-form" class="auth-form" novalidate>
           <div class="auth-field username-field-hidden" id="username-field" aria-hidden="true">
             <label for="auth-username" data-i18n="username">USERNAME</label>
             <input type="text" id="auth-username" data-i18n-placeholder="enter_username" placeholder="Enter username" autocomplete="username" tabindex="-1">

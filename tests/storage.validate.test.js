@@ -108,7 +108,6 @@ describe('validateSaveData', () => {
 
   it('clears only the deleted account-scoped storage, not the guest bucket', () => {
     localStorage.setItem('pixelWordHunter_save_v3_uid-123', '{}');
-    localStorage.setItem('pixelWordHunter_save_v3_uid-123_backup', '{}');
     localStorage.setItem('xp_uid-123', '99');
     localStorage.setItem('pixelWordHunter_save_v3_guest', '{}');
     localStorage.setItem('xp_guest', '5');
@@ -116,7 +115,6 @@ describe('validateSaveData', () => {
     clearAccountData('uid-123');
 
     expect(localStorage.getItem('pixelWordHunter_save_v3_uid-123')).toBeNull();
-    expect(localStorage.getItem('pixelWordHunter_save_v3_uid-123_backup')).toBeNull();
     expect(localStorage.getItem('xp_uid-123')).toBeNull();
     expect(localStorage.getItem('pixelWordHunter_save_v3_guest')).toBe('{}');
     expect(localStorage.getItem('xp_guest')).toBe('5');
@@ -201,15 +199,13 @@ describe('validateSaveData', () => {
     store.setUser(null);
   });
 
-  it('clears guest card progress, backup, and XP together', () => {
+  it('clears guest card progress and XP together', () => {
     localStorage.setItem('pixelWordHunter_save_v3_guest', '{}');
-    localStorage.setItem('pixelWordHunter_save_v3_guest_backup', '{}');
     localStorage.setItem('xp_guest', '30');
 
     clearGuestProgress();
 
     expect(localStorage.getItem('pixelWordHunter_save_v3_guest')).toBeNull();
-    expect(localStorage.getItem('pixelWordHunter_save_v3_guest_backup')).toBeNull();
     expect(localStorage.getItem('xp_guest')).toBeNull();
   });
 

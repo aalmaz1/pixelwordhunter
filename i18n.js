@@ -240,11 +240,7 @@ const I18nManager = {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
 
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-        if (!key.startsWith('enter_')) return;
-        this.rememberMarkupDefault(el, 'placeholder');
-        this.setTranslatedText(el, key, 'placeholder');
-      } else if (el.children.length === 0) {
+      if (el.children.length === 0) {
         // Skip nodes with markup (e.g. PIXEL<br>WORD<br>HUNTER) so i18n
         // does not flatten the title into a single line.
         this.rememberMarkupDefault(el, 'text');
