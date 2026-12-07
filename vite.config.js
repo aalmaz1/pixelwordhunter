@@ -12,7 +12,9 @@ const wordsDataRevision = fs.existsSync(wordsJsonPath)
   : 'dev';
 const wordsDataUrl = `words_optimized.json?v=${wordsDataRevision}`;
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const isTest = mode === 'test' || Boolean(process.env.VITEST);
+  return {
   define: {
     __WORDS_DATA_REVISION__: JSON.stringify(wordsDataRevision)
   },
@@ -53,7 +55,13 @@ export default defineConfig({
   // Runtime-only assets in public/ are served as-is in development and copied
   // to dist/ for production. The dictionary has one canonical copy there.
   publicDir: 'public',
-  plugins: [
+  test: {
+    environment: 'jsdom',
+    globals: false,
+    include: ['tests/**/*.test.js'],
+    pool: 'vmThreads'
+  },
+  plugins: isTest ? [] : [
     {
       // Production HTML still shipped with author comments and tag-to-tag
       // whitespace. Stripping those does not change layout (the UI uses
@@ -67,24 +75,6 @@ export default defineConfig({
             .replace(/<!--[\s\S]*?-->/g, '')
             .replace(/>\s+</g, '><')
             .trim();
-        }
-      }
-    },
-    {
-      name: 'copy-robots-txt',
-      closeBundle() {
-        try {
-          const srcFile = path.resolve(__dirname, 'robots.txt');
-          const destFile = path.resolve(__dirname, 'dist/robots.txt');
-          
-          if (fs.existsSync(srcFile)) {
-            fs.copyFileSync(srcFile, destFile);
-            console.log('✅ robots.txt copied to dist/');
-          } else {
-            console.warn('⚠️ robots.txt not found in source');
-          }
-        } catch (err) {
-          console.error('❌ Failed to copy robots.txt:', err);
         }
       }
     },
@@ -194,7 +184,7 @@ export default defineConfig({
         // - 512px PWA icons are used at install time, not during play
         globIgnores: [
           '**/firebase-sdk-*.js',
-          '**/toeic_full-*.js',
+          '**/toeic_full_tests-*.js',
           'full-toeic-graphics/**',
           '**/node_modules/**/*'
         ],
@@ -203,7 +193,7 @@ export default defineConfig({
             manifest: entries.filter((entry) => {
               const url = entry.url.replace(/\\/g, '/');
               return !url.includes('firebase-sdk-')
-                && !url.includes('toeic_full-')
+                && !url.includes('toeic_full_tests-')
                 && !url.includes('full-toeic-graphics/')
                 && !url.endsWith('icon-512.png')
                 && !url.endsWith('icon-512-maskable.png');
@@ -250,7 +240,7 @@ export default defineConfig({
             // hash assigned at build time, so CacheFirst can never serve a stale
             // version — a deploy emits a new filename. After one online open the
             // mode works offline; until then it shows the existing load-error notice.
-            urlPattern: /assets\/toeic_full-[A-Za-z0-9_-]+\.js$/,
+            urlPattern: /assets\/toeic_full_tests-[A-Za-z0-9_-]+\.js$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'full-toeic-bank',
@@ -285,4 +275,5 @@ export default defineConfig({
       }
     })
   ]
+  };
 });

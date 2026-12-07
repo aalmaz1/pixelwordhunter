@@ -2,7 +2,7 @@
 /**
  * Smoke test for the TOEIC TESTS mode: mode chooser → test list → test run →
  * result modal. Boots the real app.js against index.html with mocked
- * i18n/data/toeic bank (mirrors tests/app.smoke.test.js plus vi.mock('../toeic.js')).
+ * i18n/data/toeic bank (mirrors tests/app.smoke.test.js plus vi.mock('../toeic_web_app/toeic_database.json')).
  * Also asserts the shipped question bank stays consistent (9x100, valid answers).
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -55,8 +55,8 @@ vi.mock('../data.js', () => {
 });
 
 // Small deterministic stand-in for the real 900-question bank.
-vi.mock('../toeic.js', () => ({
-  TOEIC_DATA: {
+vi.mock('../toeic_web_app/toeic_database.json', () => ({
+  default: {
     categories: [
       { id: 1, name: 'Part 5 · Set 1' },
       { id: 2, name: 'Part 5 · Set 2' },
@@ -70,8 +70,8 @@ vi.mock('../toeic.js', () => ({
 }));
 
 // Small deterministic stand-in for the full-test bank (real file: toeic_full_tests.json).
-vi.mock('../toeic_full.js', () => ({
-  FULL_TOEIC_DATA: {
+vi.mock('../toeic_web_app/toeic_full_tests.json', () => ({
+  default: {
     tests: [{
       id: 'smoke_test',
       name: 'Smoke Full Test',
