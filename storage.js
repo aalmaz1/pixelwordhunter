@@ -18,10 +18,6 @@ function progressKey(owner = storageOwner()) {
   return `${STORAGE_PREFIX}${owner}`;
 }
 
-function backupKey(owner = storageOwner()) {
-  return `${progressKey(owner)}_backup`;
-}
-
 /** Convert the old eng-keyed format to the ID-keyed v3 format. Repeated terms
  * inherit the old result so no previously earned progress is lost. */
 export function migrateProgress(progress) {
@@ -78,7 +74,6 @@ export function migrateAnonymousXP(userId) {
 
 export function clearGuestProgress() {
   storageRemove(progressKey('guest'));
-  storageRemove(backupKey('guest'));
   storageRemove('xp_guest');
 }
 
@@ -322,13 +317,6 @@ export async function loadProgress(firebaseDb, doc, getDoc) {
 }
 
 /**
- * Load progress wrapper for backward compatibility (no args)
- */
-export async function loadProgressWrapper() {
-  return loadProgress();
-}
-
-/**
  * Build the progress object from game data.
  * Separated out so we can build it synchronously but write it
  * to localStorage asynchronously (debounced / idle-scheduled).
@@ -359,8 +347,6 @@ export function flushLocalProgress() {
     const owner = storageOwner();
     if (owner !== 'guest' && isAccountDeletionSyncBlocked(owner)) return;
     const progress = buildProgressData();
-    const oldData = storageGet(progressKey(owner));
-    if (oldData) storageSet(backupKey(owner), oldData);
     storageSet(progressKey(owner), JSON.stringify(progress));
   } catch (error) {
     console.warn('[Storage] Final local save failed:', error.message);
@@ -390,10 +376,7 @@ function debouncedLocalSave(progress) {
       _localSaveIdleHandle = null;
       if (owner !== 'guest' && isAccountDeletionSyncBlocked(owner)) return;
       try {
-        const newData = JSON.stringify(progress);
-        const oldData = storageGet(progressKey(owner));
-        if (oldData) storageSet(backupKey(owner), oldData);
-        storageSet(progressKey(owner), newData);
+        storageSet(progressKey(owner), JSON.stringify(progress));
       } catch (e) {
         console.warn('[Storage] Local save failed:', e.message);
       }
@@ -462,7 +445,6 @@ export async function saveProgress(firebaseDb, doc, setDoc, serverTimestamp) {
               if (import.meta.env.DEV) console.log('[Storage] Cloud saved');
             }
 
-            storageRemove(backupKey(userId));
             emitSyncStatus('synced');
           } catch (error) {
             emitSyncStatus('sync_error');
@@ -693,7 +675,6 @@ export function finishAccountDeletionSync(uid) {
 export function clearAccountData(uid) {
   if (!uid) return;
   storageRemove(progressKey(uid));
-  storageRemove(backupKey(uid));
   storageRemove(`xp_${uid}`);
 }
 
@@ -701,7 +682,6 @@ export function clearAccountData(uid) {
 export async function resetProgress({ cloud = false } = {}) {
   cancelPendingSync();
   storageRemove(progressKey());
-  storageRemove(backupKey());
   const userId = getCurrentUserId();
   // Clear both the guest bucket and the current user's, so a logged-out
   // session doesn't leak yesterday's guest XP or vice versa.

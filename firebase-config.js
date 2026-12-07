@@ -9,12 +9,9 @@ import { store } from './store.js';
 const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyCgKKrHIaDNzjUIaK2Z-Usf587px-lPMSY',
   authDomain: 'pixelwordhunter.firebaseapp.com',
-  databaseURL: 'https://pixelwordhunter-default-rtdb.asia-southeast1.firebasedatabase.app',
   projectId: 'pixelwordhunter',
-  storageBucket: 'pixelwordhunter.firebasestorage.app',
   messagingSenderId: '1094897769595',
-  appId: '1:1094897769595:web:392a30ef42f3b558b896de',
-  measurementId: 'G-X90YSQL16F'
+  appId: '1:1094897769595:web:392a30ef42f3b558b896de'
 };
 
 let firebaseAuth = null;

@@ -11,7 +11,7 @@ import {
   getQuestionWord, getWordTranslation, getExampleTranslation, setWordsIndex
 } from './data.js';
 import {
-  saveProgress, loadProgress, loadProgressWrapper, storageGet, storageSet, getGuestProgress,
+  saveProgress, loadProgress, storageGet, storageSet, getGuestProgress,
   getGuestXP, migrateAnonymousXP, clearGuestProgress, mergeProgress, persistCurrentProgress,
   getUserXP, addXP, flushPendingXP, syncXPToCloud, resetProgress, beginAccountDeletionSync,
   markAccountDeletionCloudRemovalStarted, abortAccountDeletionSync, sealAccountDeletionAfterCloudRemoval,
@@ -98,13 +98,13 @@ async function handleAuthStateChanged(user) {
         if (guestXP > 0) await addXP(guestXP);
         clearGuestProgress();
       }
-      applyProgress(progress, true);
+      applyProgress(progress);
       if (Object.keys(progress).length) syncProgress();
     } catch (error) {
       console.error('[Auth] Failed to load progress:', error);
     }
   } else {
-    applyProgress(await loadProgressWrapper(), false);
+    applyProgress(await loadProgress());
   }
 }
 
@@ -122,7 +122,6 @@ const AudioEngine = {
 
   init() {
     store.setState({ audioEnabled: storageGet('pixelWordHunter_muted') !== 'true' });
-    this.volume = parseFloat(storageGet('pixelWordHunter_volume')) || 0.7;
     return true;
   },
 
@@ -662,7 +661,7 @@ function toggleScreen(screenId) {
   }
 }
 
-function applyProgress(progressData, fromServer = false) {
+function applyProgress(progressData) {
   const words = getGameData();
   // Never leak the previous guest/account state when switching namespaces.
   for (const word of words) {
@@ -676,8 +675,7 @@ function applyProgress(progressData, fromServer = false) {
     if (word) Object.assign(word, data);
   }
 
-  // Server XP wins over local when we are hydrating from the server.
-  const xp = fromServer && typeof progressData.__xp === 'number' ? progressData.__xp : getUserXP();
+  const xp = getUserXP();
   store.setState({ xp, masteredCount: getProgressStats().mastered });
   if (DEV) console.log(`[App] Progress applied: ${Object.keys(progressData).length} words, XP: ${xp}`);
 }
@@ -1666,18 +1664,10 @@ const Speech = createSpeechPlayer(
   typeof window !== 'undefined' ? window.SpeechSynthesisUtterance : null,
 );
 
-/** Turns an element into a tap-to-pronounce control. Nothing is spoken automatically. */
+/** Turns a button into a tap-to-pronounce control. Nothing is spoken automatically. */
 function makeWordSpeakable(element, text, lang = 'en') {
   element.title = t('pronounce_hint');
-  const speak = () => { if (text) Speech.speak(text, lang); };
-  element.addEventListener('click', speak);
-  if (element.tagName === 'BUTTON') return; // native activation already works
-  // Fallback for any non-button host: emulate button semantics by hand.
-  element.setAttribute('role', 'button');
-  element.setAttribute('tabindex', '0');
-  element.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); speak(); }
-  });
+  element.addEventListener('click', () => { if (text) Speech.speak(text, lang); });
 }
 
 // ==================== CUSTOM CONFIRM MODAL ====================
@@ -2400,6 +2390,7 @@ function setupEventListeners() {
     else ui.authError.textContent = result.error;
   });
   on('auth-modal', 'click', (e) => { if (e.target?.id === 'auth-modal') closeAuthModal(); }); // click outside closes
+  on('auth-form', 'submit', (e) => e.preventDefault());
   on('auth-form', 'keydown', (e) => { // Enter inside any input submits
     if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); }
   });
@@ -2482,7 +2473,7 @@ function setupEventListeners() {
     const result = await importProgress(e.target.files[0]);
     if (result?.success) {
       // Rehydrate progress and validated backup settings without a reload.
-      applyProgress(result.progress || {}, false);
+      applyProgress(result.progress || {});
       const imported = result.settings || {};
       if (imported.theme) ThemeManager.apply(imported.theme);
       if (imported.language) {
@@ -2521,7 +2512,7 @@ function setupEventListeners() {
     if (!await confirmDialog(t('reset_progress_confirm') || 'Reset all progress?')) return;
     const cloud = store.getState().isAuthenticated ? await confirmDialog(t('reset_cloud')) : false;
     await resetProgress({ cloud });
-    applyProgress({}, false);
+    applyProgress({});
     refreshCategoryButtons();
     showNotification(t('progress_reset') || 'Progress reset');
   });
@@ -2605,7 +2596,7 @@ async function init() {
 
     await loadGameData();
     await yieldToMain(); // between data and progress loading, keep the thread responsive
-    applyProgress(await loadProgressWrapper());
+    applyProgress(await loadProgress());
     await yieldToMain();
 
     ThemeManager.apply(storageGet('pixelWordHunter_theme') || 'cyberpunk');
@@ -2636,14 +2627,6 @@ async function init() {
     const action = new URLSearchParams(location.search).get('action');
     if (action === 'quick') requestAnimationFrame(() => startGame('All'));
     else if (action === 'hard') requestAnimationFrame(() => startHardWords());
-
-    // Fallback: ensure at least one screen is visible shortly after boot.
-    setTimeout(() => {
-      if (!document.querySelector('.game-container:not(.hidden)')) {
-        if (DEV) console.warn('[App] No screen visible, forcing menu screen');
-        toggleScreen('menu');
-      }
-    }, 500);
 
     // Preload Firebase modules during idle so clicking LOGIN/REGISTER does not
     // pay the dynamic-import cost inside the interaction itself.

@@ -70,8 +70,6 @@ export function isRendered(element) {
 
 export function initUI() {
   return {
-    menuScreenElement: document.getElementById('menu-screen'),
-    gameScreenElement: document.getElementById('game-screen'),
     wordElement: document.getElementById('word'),
     optionsElement: document.getElementById('options'),
     recallFormElement: document.getElementById('recall-form'),
@@ -123,8 +121,6 @@ export function renderCategoryButtons(categories, onSelect, stats = {}) {
   categories.forEach((category) => {
     const btn = document.createElement('button');
     btn.className = 'category-btn';
-    btn.setAttribute('role', 'button');
-    btn.setAttribute('tabindex', '0');
     btn.setAttribute('aria-label', `${category} category`);
     btn.dataset.category = category.toLowerCase();
 
