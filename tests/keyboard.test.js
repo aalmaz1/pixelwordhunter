@@ -60,8 +60,8 @@ vi.mock('../data.js', () => {
   };
 });
 
-vi.mock('../toeic.js', () => ({
-  TOEIC_DATA: {
+vi.mock('../toeic_web_app/toeic_database.json', () => ({
+  default: {
     categories: [{ id: 1, name: 'Part 5 · Set 1' }],
     questions: [
       { id: 1, type_id: 1, category: 'Part 5 · Set 1', question: 'Fill the ____', options: ['gap', 'hole', 'space', 'void'], correct: 'gap' },

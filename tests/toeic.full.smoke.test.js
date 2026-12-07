@@ -101,11 +101,11 @@ vi.mock('../data.js', () => {
 });
 
 // No Part 5 sets in this smoke test — only the full-test flow matters here.
-vi.mock('../toeic.js', () => ({ TOEIC_DATA: { categories: [], questions: [] } }));
+vi.mock('../toeic_web_app/toeic_database.json', () => ({ default: { categories: [], questions: [] } }));
 
 // Deterministic stand-in for the full-test bank (real file: toeic_full_tests.json).
-vi.mock('../toeic_full.js', () => ({
-  FULL_TOEIC_DATA: {
+vi.mock('../toeic_web_app/toeic_full_tests.json', () => ({
+  default: {
     tests: [{
       id: 'smoke_test',
       name: 'Smoke Full Test',

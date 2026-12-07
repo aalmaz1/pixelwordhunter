@@ -819,8 +819,8 @@ function buildToeicRun(questions) {
 
 async function ensureToeicData() {
   if (!toeic.data) {
-    const mod = await import('./toeic.js');
-    toeic.data = mod.TOEIC_DATA;
+    const mod = await import('./toeic_web_app/toeic_database.json');
+    toeic.data = mod.default;
   }
   return toeic.data;
 }
@@ -1049,7 +1049,7 @@ const TOEIC_FULL_MISTAKES_REVISION_KEY = 'pixelWordHunter_toeic_full_mistakes_re
 const TOEIC_FULL_ANSWER_REVISION = 1;
 
 const fullToeic = {
-  data: null,          // FULL_TOEIC_DATA once loaded
+  data: null,          // loaded full-test bank object
   testId: null,
   testName: '',
   part: null,          // the part object being run (null for the mistake pool)
@@ -1065,8 +1065,8 @@ const fullToeic = {
 
 async function ensureFullToeicData() {
   if (!fullToeic.data) {
-    const mod = await import('./toeic_full.js');
-    fullToeic.data = mod.FULL_TOEIC_DATA;
+    const mod = await import('./toeic_web_app/toeic_full_tests.json');
+    fullToeic.data = mod.default;
     migrateFullToeicMistakes();
   }
   return fullToeic.data;

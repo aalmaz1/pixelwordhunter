@@ -5,6 +5,9 @@
 /*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
 # Vite emits content-hashed bundles under /assets/ (main-<hash>.js,
 # <name>-<hash>.css/.woff2); the 8-character hash in the filename changes

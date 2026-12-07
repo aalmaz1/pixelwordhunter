@@ -395,17 +395,14 @@ firebase.json                 Firebase CLI rules configuration
 public/words_optimized.json   canonical 600-card dictionary
 public/_headers               cache headers and anti-framing security headers
 i18n/                         English, Russian, and Korean interface strings
-toeic.js                      lazy bridge to the TOEIC question bank
-toeic_full.js                 lazy bridge to the FULL TOEIC TESTS bank
-toeic_web_app/                TOEIC banks (JSON) and audit reports
+toeic_web_app/                TOEIC banks (JSON, dynamically imported) and audit reports
 assets/                       fonts, licenses, and PWA icons (icon-192/512/512-maskable)
-public/favicon.ico, favicon-32.png, apple-touch-icon.png  browser tab and touch icons
+public/favicon.ico, favicon-32.png, apple-touch-icon.png, robots.txt  static public assets
 ALL_TOEIC_TESTS/              raw full-test sources used by the regeneration pipeline
 tests/                        Vitest/jsdom unit and data-integrity tests, plus the Python FULL-bank regression suite (test_build_toeic_full.py)
 eslint.config.js              ESLint configuration
-vitest.config.js              Vitest/jsdom configuration
 package.json / package-lock.json  npm scripts and pinned dependency tree
-vite.config.js                Vite build, Web Worker, and PWA configuration
+vite.config.js                Vite build, Vitest, Web Worker, and PWA configuration
 wrangler.jsonc                Cloudflare static-asset deployment configuration
 ```
 
