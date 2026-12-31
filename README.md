@@ -13,6 +13,8 @@ A neon pixel-art hunt with 600 TOEIC business-English vocabulary cards, adaptive
 [![Languages](https://img.shields.io/badge/LANGUAGES-EN%20%7C%20RU%20%7C%20KO-00f5ff?style=flat-square)](#-languages-and-study-direction)
 [![License](https://img.shields.io/badge/LICENSE-MIT-39ff14?style=flat-square)](#-license-attribution-and-trademarks)
 
+*Краткий обзор на русском: [README.ru.md](README.ru.md) (полная документация — ниже на английском)*
+
 </div>
 
 ---
@@ -24,6 +26,16 @@ A neon pixel-art hunt with 600 TOEIC business-English vocabulary cards, adaptive
 The interface combines CRT scanlines, six neon and monochrome themes, pixel typography, synthesized sound effects, and a compact spaced-practice scheduler. There is no course setup and no account is required for local play.
 
 **Press TRY or HUNT. Pick an answer. Build your vocabulary.**
+
+### Three ways to play
+
+| Mode | Bank | How it plays | XP per correct answer |
+|---|---|---|---:|
+| **Word Quiz** | 600 contextual cards in 50 categories | 10 prompts per round, four-choice or typed recall, adaptive spaced repetition, both question directions | 10 |
+| **TOEIC TESTS** | 9 × 100 Part 5 incomplete sentences | A 100-question set with questions and options shuffled on every attempt, plus mistake review | 2 |
+| **FULL TOEIC TESTS** | 12 tests × 194 questions, Parts 2–7 | Listening (browser speech) and reading with transcripts, visuals, explanations, and mistake review | 2 |
+
+Part 1 is not implemented and the TOEIC banks are not official ETS material — the details and known limitations are documented in each mode's section below and in [`toeic_web_app/BANK_AUDIT.md`](toeic_web_app/BANK_AUDIT.md) and [`toeic_web_app/FULL_TESTS_AUDIT.md`](toeic_web_app/FULL_TESTS_AUDIT.md).
 
 ## ✨ The game at a glance
 
@@ -48,15 +60,16 @@ Standard category and mixed hunts contain ten prompts. A hard-word round or a mi
 ## 🕹 How a hunt works
 
 1. Open the game and press **TRY**, or **HUNT** when already authenticated.
-2. Choose one of the 50 categories, or select **ALL** for a mixed hunt.
-3. Answer ten prompts in a standard hunt. New cards begin with multiple choice; previously seen cards can switch to typed recall.
-4. After each answer, review the English term, its active translation, and example sentences in both languages.
-5. Earn **10 XP** for each correct answer.
-6. At the end of the round, see correct answers, mistakes, accuracy, and XP earned.
-7. Continue with the same hunt, replay only the mistakes, or exit to the menu.
-8. Continuing after every third completed round opens a recap of all cards answered during those rounds.
+2. Pick **Word Quiz** in the mode chooser that both buttons open.
+3. Choose one of the 50 categories, or select **ALL** for a mixed hunt.
+4. Answer ten prompts in a standard hunt. New cards begin with multiple choice; previously seen cards can switch to typed recall.
+5. After each answer, review the English term, its active translation, and example sentences in both languages.
+6. Earn **10 XP** for each correct answer.
+7. At the end of the round, see correct answers, mistakes, accuracy, and XP earned.
+8. Continue with the same hunt, replay only the mistakes, or exit to the menu.
+9. Continuing after every third completed round opens a recap of all cards answered during those rounds.
 
-The **TRY** button attempts an anonymous Firebase sign-in and immediately opens guest play. If Firebase is unavailable, the game continues with local browser storage. Email registration is optional and is only needed for cross-device synchronization.
+The **TRY** button starts an anonymous Firebase sign-in in the background and opens guest play on the mode chooser. If Firebase is unavailable, the game continues with local browser storage. Email registration is optional and is only needed for cross-device synchronization.
 
 ### TOEIC TESTS mode
 
@@ -452,7 +465,7 @@ The original project source code is licensed under the **MIT License** — see [
 
 Bundled fonts (**Press Start 2P** and **Mulmaru**) are third-party works distributed under the **SIL Open Font License 1.1** — see [`assets/FONT_LICENSES.md`](assets/FONT_LICENSES.md).
 
-As documented by the dictionary builder, the category organization and English term selection follow Lin Lougheed's *600 Essential Words for the TOEIC* (Barron's). The localized translations and example corpus are maintained in this repository. Third-party titles, names, and source works remain the property of their respective owners.
+The category organization and English term selection are modeled on Lin Lougheed's *600 Essential Words for the TOEIC* (Barron's) — the same 50 topics and term set, reworked with this project's own translations and example corpus. Third-party titles, names, and source works remain the property of their respective owners.
 
 Pixel Word Hunter is an independent, unofficial study project. It is not affiliated with or endorsed by ETS, Barron's, or Lin Lougheed. **TOEIC** is a trademark of Educational Testing Service (ETS).
 
