@@ -13,8 +13,6 @@ A neon pixel-art hunt with 600 TOEIC business-English vocabulary cards, adaptive
 [![Languages](https://img.shields.io/badge/LANGUAGES-EN%20%7C%20RU%20%7C%20KO-00f5ff?style=flat-square)](#-languages-and-study-direction)
 [![License](https://img.shields.io/badge/LICENSE-MIT-39ff14?style=flat-square)](#-license-attribution-and-trademarks)
 
-*Краткий обзор на русском: [README.ru.md](README.ru.md) (полная документация — ниже на английском)*
-
 </div>
 
 ---
