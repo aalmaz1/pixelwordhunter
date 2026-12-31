@@ -263,7 +263,7 @@ export default defineConfig(({ mode }) => {
             options: {
               cacheName: 'full-toeic-graphics',
               expiration: {
-                maxEntries: 120, // more than the 47 source graphics, allows headroom
+                maxEntries: 120, // more than the 43 source graphics, allows headroom
                 maxAgeSeconds: 60 * 60 * 24 * 180 // 180 days
               },
               cacheableResponse: {
